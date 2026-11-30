@@ -20,6 +20,7 @@
     { href: '/tjenester/webutvikling', label: 'Webutvikling' },
     { href: '/tjenester/legetjenester', label: 'Legetjenester' },
     { href: '/kurs', label: 'Kurs' },
+    { href: '/blogg', label: 'Blogg' },
     { href: '/om-oss', label: 'Om oss' },
     { href: '/kontakt', label: 'Kontakt' }
   ];

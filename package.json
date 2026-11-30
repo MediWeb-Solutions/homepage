@@ -31,6 +31,8 @@
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.28",
     "@lucide/svelte": "^1.81.0",
+    "@milkdown/crepe": "^7.23.1",
+    "@milkdown/kit": "7.23.1",
     "better-auth": "^1.7.28",
     "bits-ui": "next",
     "drizzle-orm": "^0.45.4",

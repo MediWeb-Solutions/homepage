@@ -7,7 +7,10 @@ backend is no longer part of the application runtime.
 ## Local development
 
 Copy `.env.example` to `.env`, set a unique `BETTER_AUTH_SECRET` with at least
-32 characters, and set `BETTER_AUTH_URL` to the URL where the app is running.
+32 characters, set `BETTER_AUTH_URL` to the URL where the app is running, and
+set `BLOG_ADMIN_EMAILS` to the email address used by your admin account. Only
+addresses in this comma-separated allowlist can access the blog editor; if it
+is empty or unset, access is denied.
 Then start PostgreSQL with Docker Compose (the local port defaults to `5433` to
 avoid colliding with another PostgreSQL service):
 
@@ -54,6 +57,7 @@ Provide these application environment variables in Coolify:
   service.
 - `BETTER_AUTH_URL`: the app's public HTTPS URL.
 - `BETTER_AUTH_SECRET`: a unique secret of at least 32 characters.
+- `BLOG_ADMIN_EMAILS`: comma-separated email allowlist for blog-editor access.
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` if enabling payments.
 - `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `RESEND_TO_CONTACT_EMAIL` if
   enabling contact notifications. Use a sender address verified in Resend.

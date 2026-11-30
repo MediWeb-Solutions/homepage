@@ -59,3 +59,46 @@
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 70%);
 }
+
+/* Blogg: typografi for rendret markdown. Ingen typography-plugin, med vilje. */
+.prose-post { color: #C9D5D2; font-size: 1.0625rem; line-height: 1.75; }
+.prose-post > * + * { margin-top: 1.15em; }
+.prose-post h2 { margin-top: 2.2em; font-size: 1.6rem; line-height: 1.25; color: #E6ECEA; }
+.prose-post h3 { margin-top: 1.8em; font-size: 1.2rem; color: #E6ECEA; }
+.prose-post h4 { margin-top: 1.6em; font-size: 1.05rem; color: #E6ECEA; }
+.prose-post strong { color: #E6ECEA; font-weight: 600; }
+.prose-post a { color: #5FD4B4; text-decoration: none; border-bottom: 1px solid rgba(95, 212, 180, 0.35); }
+.prose-post a:hover { border-bottom-color: #5FD4B4; }
+.prose-post ul, .prose-post ol { padding-left: 1.3em; }
+.prose-post ul { list-style: disc; }
+.prose-post ol { list-style: decimal; }
+.prose-post li + li { margin-top: 0.4em; }
+.prose-post li::marker { color: #5FD4B4; }
+.prose-post blockquote {
+  border-left: 2px solid #2F8F78; background: #111C1F;
+  padding: 0.9em 1.2em; border-radius: 0 0.5rem 0.5rem 0; color: #8A9A97;
+}
+.prose-post blockquote p { margin: 0; }
+.prose-post code {
+  font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.875em;
+  background: #152327; border: 1px solid #1E2C30; border-radius: 4px; padding: 0.12em 0.35em; color: #7DE0C5;
+}
+.code-block {
+  border: 1px solid #1E2C30; background: #0D181A; border-radius: 0.75rem;
+  overflow-x: auto; padding: 1em 1.15em;
+}
+.code-block pre { margin: 0; }
+.code-block code {
+  background: none; border: 0; padding: 0; color: #C9D5D2;
+  font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.85rem; line-height: 1.6;
+}
+.prose-post hr { border: 0; border-top: 1px solid #1E2C30; margin: 2.5em 0; }
+.prose-post img { border-radius: 0.75rem; border: 1px solid #1E2C30; max-width: 100%; height: auto; }
+.table-wrap { overflow-x: auto; border: 1px solid #1E2C30; border-radius: 0.75rem; }
+.prose-post table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.prose-post th, .prose-post td { padding: 0.6em 0.9em; text-align: left; border-bottom: 1px solid #1E2C30; }
+.prose-post th { color: #8A9A97; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.prose-post tr:last-child td { border-bottom: 0; }
+.line-clamp-3 {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}

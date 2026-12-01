@@ -1,7 +1,8 @@
 <script lang="ts">
   import PageHero from '$lib/components/PageHero.svelte';
+  import type { PageData } from './$types';
 
-  let { data } = $props();
+  let { data }: { data: PageData } = $props();
   const qs = (extra: Record<string, string>) => {
     const p = new URLSearchParams();
     if (data.lang === 'en') p.set('lang', 'en');
@@ -11,7 +12,7 @@
   };
   const fmt = (d: string) =>
     new Date(d).toLocaleDateString(data.lang === 'en' ? 'en-GB' : 'nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
-  const isNb = data.lang === 'nb';
+  const isNb = $derived(data.lang === 'nb');
 </script>
 
 <svelte:head>
@@ -24,10 +25,10 @@
 
 <PageHero
   eyebrow="Blogg"
-  title={isNb ? 'Notater fra arbeidet' : 'Notes from the work'}
+  title={isNb ? 'Notater fra MediWeb' : 'Notes from MediWeb'}
   lead={isNb
-    ? 'Webutvikling, helseteknologi og det som ellers dukker opp. Verifisert før det publiseres.'
-    : 'Web development, health technology, and whatever else turns up. Verified before publishing.'}
+    ? 'Webutvikling, helseteknologi og det som ellers dukker opp. Vi snakker om det vi er interessert i - og det som rører seg om disse temaene. Har du forslag til noe vi bør ta opp, <a href="/kontakt" class="text-mint underline hover:no-underline">ta kontakt med oss</a>!'
+    : 'Web development, health technology, and whatever else turns up. We talk about what we are interested in - and what is happening in these areas. If you have suggestions for topics we should cover, <a href="/kontakt" class="text-mint underline hover:no-underline">get in touch with us</a>!'}
 >
   <div class="mt-6 flex flex-wrap items-center gap-3">
     <a href={qs({})} class="pill {data.lang === 'nb' ? 'border-mint text-fg' : ''}">Norsk</a>
@@ -59,6 +60,7 @@
       {#if data.lang === 'en'}<input type="hidden" name="lang" value="en" />{/if}
       {#if data.kategori}<input type="hidden" name="kategori" value={data.kategori} />{/if}
       {#if data.tag}<input type="hidden" name="tag" value={data.tag} />{/if}
+      <label for="q" class="sr-only">{isNb ? 'Søk i innlegg' : 'Search posts'}</label>
       <input class="field" name="q" value={data.q} placeholder={isNb ? 'Søk i innlegg …' : 'Search posts …'} />
     </form>
 
